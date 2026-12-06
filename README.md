@@ -11,7 +11,17 @@
 | 想搞清楚这套 SOP 到底怎么运作 | [`01-SOP/VC-SOP-v1.0.md`](01-SOP/VC-SOP-v1.0.md) |
 | 要去面试 / 答辩，需要讲这套东西 | [`02-面试话术/面试话术与详细流程.md`](02-面试话术/面试话术与详细流程.md) |
 | 想立刻在项目里用起来 | [`03-Skill/vibe-coding-sop/`](03-Skill/vibe-coding-sop/) |
+| **想搞懂 Claude Code 这类工具内部怎么运作** | [`05-CodingAgent技术栈/CodingAgent技术栈拆解.md`](05-CodingAgent技术栈/CodingAgent技术栈拆解.md) |
 | 想查某个做法的原始出处 | [`03-Skill/vibe-coding-sop/references/sources.md`](03-Skill/vibe-coding-sop/references/sources.md) |
+
+> **本仓库分两层，不要混读**
+>
+> | 层 | 回答什么 | 给谁看 |
+> |---|---|---|
+> | **流程层**（01、02、03） | 该做什么、产物是什么、门禁怎么过 | 团队落地、项目管理 |
+> | **机制层**（05） | 工具内部怎么运作、为什么会失效 | 面试、架构设计、自建 Agent |
+>
+> 两层的交叉点只有三处：验证、权限、指标。流程层给动作，机制层给理由。
 
 > **原始资料存放说明**
 > 讲义、飞书文档、网页存档 PDF 共 55MB，因体积与第三方版权原因不放在本仓库。
@@ -40,12 +50,16 @@ vibe_coding/
 │       ├── README.md                  #   给人看的安装与使用说明
 │       ├── references/                #   按需读取的深度材料
 │       │   ├── stages.md              #   六阶段操作详解
-│       │   ├── anti-patterns.md       #   反模式库与救场
+│       │   ├── anti-patterns.md       #   反模式库与救场（含八类环境失效）
+│       │   ├── agent-internals.md     #   Coding Agent 内部机制速查
 │       │   ├── prompt-pack.md         #   12 条可粘贴提示词
 │       │   ├── example-walkthrough.md #   完整示例：从一句话到可验收
 │       │   └── sources.md             #   每条做法的来源映射
 │       ├── assets/templates/          #   11 份产物模板
 │       └── scripts/                   #   3 个脚本 + 1 个 hook + 1 个 CI 检查
+│
+├── 05-CodingAgent技术栈/
+│   └── CodingAgent技术栈拆解.md        # ★ 机制层：八层架构、失效场景、评估指标
 │
 └── （不入库，见下）
     └── 04-原始资料/                    # 55MB 原始素材：讲义、飞书文档、PDF 存档

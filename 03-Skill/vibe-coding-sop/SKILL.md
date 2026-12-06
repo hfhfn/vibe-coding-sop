@@ -122,6 +122,15 @@ python <skill>/scripts/task.py status --specs specs/V0.1-<slug>
 3. 修复任务期间不得编辑测试文件。
 4. 不得改动本任务范围外的文件（用 `git diff --stat` 核对）。
 
+**验证要按成本从低到高排**，不要一上来跑最贵的：
+
+```text
+L0 类型 → L1 静态检查 → L2 单测 → L3 集成 → L4 端到端 → L5 人审
+```
+
+AI 的默认行为是跳过 L0/L1 直奔 L2，或只跑它自己新写的那一个测试。类型错在 L0 就该拦住。
+全量单测 > 5 分钟时必须有测试选择机制（`jest --findRelatedTests`、`pytest --lf`），否则 AI 会因为"跑一次太贵"而开始跳过测试。
+
 **每轮回复必须带状态块**：
 
 ```
@@ -266,8 +275,13 @@ L3 额外要求：
 | 偷偷调阈值让测试过 | 质量假象 | 评测集与阈值改动需审批 |
 | 评审每轮都追加新 finding | 不收敛 | 3 轮上限 + 只审 diff + 按类修 + 不重复 |
 | 一发现问题就改代码 | 没做五问定位 | 先查 Spec，最后查代码 |
+| AI 改了但功能没变 | 同名符号：文本搜索找到的是定义不是绑定 | LSP + 从入口往下读 + 加日志验证执行路径 |
+| AI 读了大文件就下结论 | 生成代码/构建产物没 ignore；或超长文件没分段读 | ignore 列表 + 先 Grep 定位再按区间读 |
+| 用户改动被覆盖 | 写前没查 `git status` | 写前查状态 + 优先最小 diff |
+| AI 说"跑过了"但没有输出 | 缺 verify + 缺 hook | `task.py done` 强制跑 verify |
 
 更多反模式与救场见 `references/anti-patterns.md`。
+Agent 内部机制（八层架构、失效场景、评估指标）见 `references/agent-internals.md`。
 
 ---
 

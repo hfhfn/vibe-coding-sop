@@ -25,7 +25,8 @@ vibe-coding-sop/
 ├── README.md                         # 本文件：给人看的说明
 ├── references/
 │   ├── stages.md                     # 六阶段操作详解（进阶段时读对应小节）
-│   ├── anti-patterns.md              # 反模式库与救场
+│   ├── anti-patterns.md              # 反模式库与救场（含八类环境失效）
+│   ├── agent-internals.md            # Coding Agent 内部机制速查
 │   ├── prompt-pack.md                # 12 条可粘贴提示词
 │   ├── example-walkthrough.md        # 完整示例：从一句话到可验收
 │   └── sources.md                    # 每条做法的来源映射
