@@ -1,0 +1,38 @@
+# 任务清单：{{SLUG}} {{VERSION}}
+#
+# 规则（违反即 Gate 2 不过）：
+#   1. 每个任务 ≤2 小时；说不清"做完的样子"就是太粗
+#   2. 每个任务有且仅有一条 verify 命令；说不清怎么验证就是缺验收标准
+#   3. 每个任务标注关联的 FR
+#   4. parallel: true 只给"不共享写操作"的任务
+#   5. 状态只能通过 `python scripts/task.py done <id>` 修改（它会先跑 verify）
+#
+# 状态：todo | doing | done | blocked
+#
+# 示例（照着写，然后删掉示例）：
+#
+# tasks:
+#   - id: T01
+#     title: 建 users / login_attempts 表 + 迁移脚本
+#     depends_on: []
+#     parallel: true
+#     inputs: [FR-01, "design.md#2-数据模型"]
+#     done_when:
+#       - 迁移可正向执行、可回滚
+#       - users.username 唯一索引存在
+#     verify: pytest tests/test_migration.py -k auth
+#     status: todo
+#
+#   - id: T02
+#     title: 实现密码哈希工具（bcrypt cost=12）
+#     depends_on: [T01]
+#     parallel: false
+#     inputs: [FR-01]
+#     done_when:
+#       - hash 输出以 $2b$12$ 开头
+#       - 同一密码两次 hash 不同，且都能 verify 通过
+#     verify: pytest tests/test_password.py
+#     status: todo
+
+feature: {{SLUG}}-{{VERSION}}
+tasks: []

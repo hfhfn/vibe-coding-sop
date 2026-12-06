@@ -1,0 +1,25 @@
+# 原始资料：仅本地保留
+# 体积 278M，且包含第三方版权材料（Anthropic 课程、飞书文档、他人仓库克隆）
+# 如需备份，请使用独立的私有存储，不要提交到本仓库
+04-原始资料/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时
+*.tmp
+*.log
+~$*

@@ -1,0 +1,23 @@
+{
+  "_comment": "VC-SOP 护栏配置示例。复制到项目 .claude/settings.json，按需合并。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-tests.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(.env*)",
+      "Read(./secrets/**)",
+      "Read(./eval/**)"
+    ]
+  }
+}
