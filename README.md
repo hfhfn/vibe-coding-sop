@@ -13,7 +13,11 @@
 | 想立刻在项目里用起来 | [`03-Skill/vibe-coding-sop/`](03-Skill/vibe-coding-sop/) |
 | 想查某个做法的原始出处 | [`03-Skill/vibe-coding-sop/references/sources.md`](03-Skill/vibe-coding-sop/references/sources.md) |
 
-> 原始资料（讲义、GitHub 仓库克隆、飞书文档、网页存档 PDF，共 278M）因体积与第三方版权原因，**不包含在本仓库中**，仅本地保留。所有被引用的结论都已整理进上述交付物。
+> **原始资料存放说明**
+> 讲义、飞书文档、网页存档 PDF 共 55MB，因体积与第三方版权原因不放在本仓库。
+> 已存档到 Hugging Face 私有数据集：`hfhfn/vibe-coding-raw-materials`（需授权访问）。
+> 4 个公开 GitHub 仓库的克隆已删除，只保留 URL 清单（见 `references/sources.md`）。
+> 所有被引用的结论都已整理进上述交付物，读交付物即可，不必依赖原始资料。
 
 ---
 
@@ -43,11 +47,12 @@ vibe_coding/
 │       ├── assets/templates/          #   11 份产物模板
 │       └── scripts/                   #   3 个脚本 + 1 个 hook + 1 个 CI 检查
 │
-└── （本地保留，不入库）
-    └── 04-原始资料/                    # 278M 原始素材：讲义、仓库克隆、飞书文档、PDF
+└── （不入库，见下）
+    └── 04-原始资料/                    # 55MB 原始素材：讲义、飞书文档、PDF 存档
 ```
 
-> 原始资料被 `.gitignore` 排除。被引用的结论均已整理进交付物，来源映射见 `references/sources.md`。
+> 原始资料被 `.gitignore` 排除，已归档到 Hugging Face 私有数据集 `hfhfn/vibe-coding-raw-materials`。
+> 被引用的结论均已整理进交付物，来源映射见 `references/sources.md`。
 
 ---
 
